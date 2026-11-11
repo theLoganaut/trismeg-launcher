@@ -1,6 +1,6 @@
 {
   "collimators": {
-    "path": "~/collimators--frontlines",
+    "path": "~/hermes-hub/collimators--frontlines",
     "name": "Collimators: Frontlines",
     "tagline": "Turn-based mech roguelike where your loadout is your deck",
     "order": 10,
@@ -10,13 +10,13 @@
     "build_info_env": { "feedback_webhook": "FEEDBACK_WEBHOOK" }
   },
   "squadbeasts": {
-    "path": "~/squad-beasts",
+    "path": "~/hermes-hub/squad-beasts",
     "name": "SquadBeasts",
     "tagline": "Raise a beast, then battle it",
     "order": 20
   },
   "outer-rim-racers": {
-    "path": "~/outer-rim-racers",
+    "path": "~/hermes-hub/outer-rim-racers",
     "name": "Outer Rim Racers",
     "tagline": "Retro anti-grav racing",
     "order": 30
