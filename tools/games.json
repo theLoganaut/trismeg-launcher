@@ -5,9 +5,13 @@
     "tagline": "Turn-based mech roguelike where your loadout is your deck",
     "order": 10,
     "steam_app_id": 5441720,
-    "extensions": { "godotsteam": "optional" },
+    "extensions": {
+      "godotsteam": "optional"
+    },
     "env_file": "tools/steam/config.sh",
-    "build_info_env": { "feedback_webhook": "FEEDBACK_WEBHOOK" }
+    "build_info_env": {
+      "feedback_webhook": "FEEDBACK_WEBHOOK"
+    }
   },
   "squadbeasts": {
     "path": "~/hermes-hub/squad-beasts",
@@ -20,5 +24,11 @@
     "name": "Outer Rim Racers",
     "tagline": "Retro anti-grav racing",
     "order": 30
+  },
+  "dead-draw": {
+    "path": "~/hermes-hub/dead-draw",
+    "name": "Dead Draw",
+    "tagline": "1v1 card duels fought in a bullet box",
+    "order": 40
   }
 }
