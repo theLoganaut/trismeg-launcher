@@ -30,5 +30,11 @@
     "name": "Dead Draw",
     "tagline": "1v1 card duels fought in a bullet box",
     "order": 40
+  },
+  "typecast": {
+    "path": "~/hermes-hub/typecast",
+    "name": "Typecast",
+    "tagline": "1v1 wizard duels you win by typing",
+    "order": 50
   }
 }
