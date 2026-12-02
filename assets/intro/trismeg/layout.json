@@ -1,0 +1,193 @@
+{
+  "canvas": [
+    1920.0,
+    1080.0
+  ],
+  "pieces": {
+    "hood": {
+      "file": "hood.png",
+      "size": [
+        395.0,
+        408.0
+      ],
+      "pivot_screen": [
+        960.0,
+        609.0
+      ],
+      "pivot_in_image": [
+        199.7,
+        403.5
+      ],
+      "note": "Static. Hood body in the background colour with a gold outline (no face opening)."
+    },
+    "hood_opening": {
+      "file": "hood_opening.png",
+      "size": [
+        157.0,
+        220.0
+      ],
+      "pivot_screen": [
+        960.0,
+        503.7
+      ],
+      "pivot_in_image": [
+        78.6,
+        212.5
+      ],
+      "note": "Filled with the background colour, with a gold ring just outside it (padded 10 px). Pivot = the ring's outer bottom point; scales about it as the drop grows."
+    },
+    "drop": {
+      "file": "drop.png",
+      "size": [
+        46.0,
+        66.0
+      ],
+      "pivot_screen": [
+        960.0,
+        503.7
+      ],
+      "pivot_in_image": [
+        23.0,
+        3.5
+      ],
+      "note": "Background-coloured with a gold outline. Pivot = its outline's outer top point, which touches the opening ring's bottom point."
+    },
+    "stone": {
+      "file": "stone.png",
+      "size": [
+        220.0,
+        115.0
+      ],
+      "pivot_screen": [
+        960.0,
+        781.4
+      ],
+      "pivot_in_image": [
+        111.0,
+        57.4
+      ],
+      "note": "Visible until stone_vanishes (under the smoke), where the title comes out."
+    },
+    "smoke_puff": {
+      "file": "smoke_puff.png",
+      "size": [
+        256.0,
+        256.0
+      ],
+      "note": "Particle texture for the smoke."
+    },
+    "spark": {
+      "file": "spark.png",
+      "size": [
+        24.0,
+        24.0
+      ],
+      "note": "Particle texture for the sparks."
+    },
+    "title_trismeg": {
+      "file": "title_trismeg.png",
+      "size": [
+        429.0,
+        119.0
+      ],
+      "pivot_screen": [
+        960.0,
+        742.0
+      ],
+      "pivot_in_image": [
+        214.5,
+        96.0
+      ],
+      "note": "Fades in. Pivot = centre of the baseline."
+    },
+    "title_studios": {
+      "file": "title_studios.png",
+      "size": [
+        161,
+        46
+      ],
+      "pivot_screen": [
+        960.0,
+        847.0
+      ],
+      "pivot_in_image": [
+        80.5,
+        37.0
+      ],
+      "note": "Fades in after TRISMEG."
+    },
+    "title_line": {
+      "file": "title_line.png",
+      "size": [
+        582,
+        15
+      ],
+      "pivot_screen": [
+        960.0,
+        779.2
+      ],
+      "pivot_in_image": [
+        291.0,
+        7.2
+      ],
+      "note": "Grows from the centre (scale.x 0 -> 1)."
+    }
+  },
+  "timeline": {
+    "fps_reference": 60.0,
+    "total_seconds": 8.65,
+    "fade_in": [
+      0.0,
+      0.8
+    ],
+    "drop": {
+      "forms_at": 1.35,
+      "full_at": 2.67,
+      "detaches_at": 2.85,
+      "fall_seconds": 0.2,
+      "start_scale": 0.06,
+      "start_screen": [
+        960.0,
+        503.7
+      ],
+      "fall_px": 176.0,
+      "note": "Swells at the opening's tip from forms_at to full_at, stretches slightly until detaches_at, then falls fall_px straight down."
+    },
+    "opening": {
+      "end_scale": 0.7,
+      "regrow": [
+        3.05,
+        3.55
+      ],
+      "note": "Shrinks linearly from 1 to end_scale while the drop swells (drop.forms_at to drop.full_at); held until impact, then grows back."
+    },
+    "impact": 3.05,
+    "screen_shake": {
+      "start": 3.05,
+      "amplitude_px": 7.2,
+      "decay_per_second": 8.0
+    },
+    "stone_vanishes": 3.35,
+    "title_trismeg_fade": [
+      3.513,
+      4.813
+    ],
+    "title_line_grow": [
+      3.963,
+      4.913
+    ],
+    "title_studios_fade": [
+      4.213,
+      5.113
+    ],
+    "fade_out": [
+      7.95,
+      8.65
+    ],
+    "background_color": "#0b0a12",
+    "smoke_origin_screen": [
+      960.0,
+      737.0
+    ]
+  }
+}

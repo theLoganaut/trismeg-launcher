@@ -12,12 +12,13 @@ extends Node
 
 const STATE := "user://launcher/ui.json"
 const MAIN := "res://src/ui/main.tscn"
+const INTRO := "res://src/intro/trismeg_intro.tscn"  ## plays first, then opens MAIN
 
 
 func _ready() -> void:
 	if not OS.has_feature("editor"):
 		_load_ui_pack()
-	get_tree().change_scene_to_file.call_deferred(MAIN)
+	get_tree().change_scene_to_file.call_deferred(INTRO)
 
 
 func _load_ui_pack() -> void:
