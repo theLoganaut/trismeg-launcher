@@ -69,6 +69,7 @@ var ui_version: String = _build_info().get("version", "dev")  ## this UI's build
 var engine_build: String = ProjectSettings.get_setting("trismeg/engine_version", "dev")  ## the exe's
 var ui_ready := ""  ## a newer UI that is downloaded and starts with the next launch
 var engine_outdated := false  ## a newer exe is out; only a fresh download gets it
+var launcher_download := ""  ## that download, under launcher/ (the manifest's, or the zip)
 
 var _transfers := {}
 
@@ -648,7 +649,7 @@ func platform() -> String:
 
 
 func launcher_download_url() -> String:
-	return base + "launcher/TrismegLauncher-%s.zip" % platform()
+	return base + "launcher/" + (launcher_download if launcher_download else "TrismegLauncher-%s.zip" % platform())
 
 
 ## The library is on screen, so the UI pack boot.gd loaded (if any) works.
@@ -670,6 +671,8 @@ func _check_launcher() -> void:
 		return
 	var engine: Dictionary = m.get("engine", {})
 	engine_outdated = engine_build != "dev" and _semver_less(engine_build, engine.get("version", "0.0.0"))
+	var download: Variant = engine.get("platforms", {}).get(platform(), {}).get("download", {})
+	launcher_download = str(download.get("file", "")) if download is Dictionary else ""
 	launcher_changed.emit()
 	var ui: Dictionary = m.get("ui", {})
 	if ui.is_empty() or engine_build == "dev" or OS.has_feature("editor"):

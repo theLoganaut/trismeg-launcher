@@ -10,7 +10,8 @@
   trismeg-publish launcher                  the launcher's UI pack, from this repo; every
                                             launcher picks it up and applies it on restart
   trismeg-publish launcher --engine         also the launcher exe for Windows, macOS and
-                                            Linux (whichever export templates are installed).
+                                            Linux (whichever export templates are installed),
+                                            and on Windows its installer (needs makensis).
                                             Raise [trismeg] engine_version in project.godot
                                             first; launchers on an older engine get a
                                             "download the new launcher" notice
@@ -347,6 +348,8 @@ def tag_and_push(project: Path, version: str, needs_tag: bool, name: str, no_pus
 
 LAUNCHER = Path(__file__).resolve().parent.parent
 UI_PRESET = "Launcher UI"
+INSTALLER = Path(__file__).resolve().parent / "installer.nsi"
+SETUP = "TrismegLauncherSetup.exe"  # the Windows download, at launcher/<SETUP> in the bucket
 # platform: (export preset, file the export writes, the template it needs)
 ENGINE_PRESETS = {
     "windows": ("Windows", "Trismeg Launcher.exe", "windows_release_x86_64.exe"),
@@ -367,8 +370,26 @@ def templates_dir() -> Path:
     return root / name
 
 
+def write_ico(png: Path, ico: Path) -> None:
+    """An .ico holding the PNG as is (Windows reads PNG icons since Vista)."""
+    import struct
+    data = png.read_bytes()
+    w, h = struct.unpack(">II", data[16:24])
+    entry = struct.pack("<BBBBHHII", w % 256, h % 256, 0, 0, 1, 32, len(data), 6 + 16)
+    ico.write_bytes(struct.pack("<HHH", 0, 1, 1) + entry + data)
+
+
+def build_installer(folder: Path, out: Path, engine: str) -> None:
+    """Wraps the Windows export in folder into a setup exe (tools/installer.nsi)."""
+    ico = out.parent / "icon.ico"
+    write_ico(LAUNCHER / "assets/brand/icon.png", ico)
+    run(["makensis", "-V2", "-INPUTCHARSET", "UTF8", f"-DSRC={folder}", f"-DOUT={out}",
+         f"-DVERSION={engine}", f"-DICON={ico}", str(INSTALLER)])
+
+
 def export_engine(platform: str, out_dir: Path, build_info: dict) -> Path:
-    """Exports the launcher exe for one platform and returns it zipped."""
+    """Exports the launcher exe for one platform and returns it zipped (the export itself
+    stays in out_dir/<platform>/)."""
     preset, file, _ = ENGINE_PRESETS[platform]
     folder = out_dir / platform
     folder.mkdir()
@@ -395,6 +416,9 @@ def publish_launcher(a) -> None:
     gv, ev = godot_version(project), engine_version()
     if gv != ev:
         fail(f"the launcher is on Godot {gv} but the Godot binary is {ev}")
+    if a.engine and (templates_dir() / ENGINE_PRESETS["windows"][2]).exists() \
+            and subprocess.run(["which", "makensis"], capture_output=True).returncode != 0:
+        fail("the Windows installer needs makensis: brew install makensis")
     m = re.search(r'engine_version="([^"]+)"', (project / "project.godot").read_text())
     engine = m.group(1) if m else fail("project.godot has no [trismeg] engine_version")
 
@@ -434,7 +458,16 @@ def publish_launcher(a) -> None:
                 file = f"engine/{engine}/{platform}.zip"
                 platforms[platform] = {"file": file, "size": size, "sha256": sha256(z)}
                 uploads.append((z, f"launcher/{file}", IMMUTABLE, "application/zip"))
+                # launchers on engine 1.1.0 and older still link their update notice here
                 uploads.append((z, f"launcher/TrismegLauncher-{platform}.zip", NO_CACHE, "application/zip"))
+                if platform == "windows":
+                    step("building the Windows installer")
+                    setup = tmp / SETUP
+                    build_installer(tmp / platform, setup, engine)
+                    print(f"   {setup.stat().st_size / 1e6:.1f} MB")
+                    # what the website and the launcher's update notice link to
+                    platforms[platform]["download"] = {"file": SETUP, "size": setup.stat().st_size}
+                    uploads.append((setup, f"launcher/{SETUP}", NO_CACHE, "application/octet-stream"))
             if not platforms:
                 fail("no export templates found for any platform")
             extensions = sorted(p.parent.name for p in (project / "addons").glob("*/*.gdextension"))
